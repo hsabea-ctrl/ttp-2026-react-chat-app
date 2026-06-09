@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import Message from './components/Message';
+import { faker } from "@faker-js/faker";
 import './App.css'; 
 
 
@@ -13,7 +14,13 @@ const [messages, setMessages] = useState ([]);
     </h1>
     {
         messages.map(
-            (text, index) => <Message key={index} text={text} /> 
+            ({text, name, timestamp },index) => 
+            <Message 
+            key={index} 
+            text={text} 
+            name={name}
+            timestamp={timestamp}
+            /> 
         )
     }
 
@@ -22,10 +29,22 @@ const [messages, setMessages] = useState ([]);
 
             // determine what the new message is
             const new_message = event.target.incoming_text.value;
+            
+            //generate a fake name for this message
+            const name = faker.person.fullName();
+
+
 
             // add the new message to the message state
             //@ts-expect-error
-            setMessages([...messages, new_message]);
+            setMessages([...messages,
+                //@ts-expect-error
+            {
+                text: new_message, 
+                name: name,
+                timestamp: new Date()
+            }
+        ]);
             
 
             // note: this is not best practice in react but it works for now

@@ -1,12 +1,11 @@
-import { faker } from "@faker-js/faker";
-
-const Message= ({ text }: {text: string}) => {
-
-    const name = faker.person.fullName();
-    return <> 
+//@ts-expect-error
+const Message= ({ text, name, timestamp }) => {
+return <> 
     <p className='message'>
-        {text} - {name}
+        {text} 
+        <br />
+        {name}- {timestamp.toString()} 
     </p>
-    </>
+    </>;
 }
 export default Message; 
