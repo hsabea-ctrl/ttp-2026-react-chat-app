@@ -1,26 +1,11 @@
-//import 
-
-const Message = ({text}) => {
-    return <>
-    <p>
-    {text}
-    </p> 
-    </>;
-
-}
-
+import {useState} from 'react';
+import Message from './components/Message';
+import './App.css'; 
 
 
 const App= () => {
-//
-//business logic 
-//
-const messages = [
-    "Africa ",
-    "Asia",
-    "North America",
+const [messages, setMessages] = useState ([]); 
 
-]; 
 
     return <> 
     <h1>
@@ -28,13 +13,39 @@ const messages = [
     </h1>
     {
         messages.map(
-            (text)=> <Message text ={text} /> 
+            (text, index) => <Message key={index} text={text} /> 
         )
     }
 
+    <form onSubmit={(event) => {
+        event.preventDefault();
+
+            // determine what the new message is
+            const new_message = event.target.incoming_text.value;
+
+            // add the new message to the message state
+            //@ts-expect-error
+            setMessages([...messages, new_message]);
+            
+
+            // note: this is not best practice in react but it works for now
+            //@ts-expect-error
+            document.getElementById('incoming_text').value = '';
+        }}>
+        <input name='incoming_text' id='incoming_text' />
+        <button type='submit'>
+            send
+        </button>
+        </form>
+    </>;
+} 
+
+export default App; 
 
 
-    <p>
+/*
+//}
+ <p>
         helllo world 
     </p>
 
@@ -49,5 +60,25 @@ const messages = [
 
     </>;
 }
-
 export default App; 
+*/
+/*
+const Message = ({text}) => {
+    return <>
+    <p>
+        {text}
+    </p> 
+    </>;
+
+}
+    //
+//business logic 
+//
+/*
+const messages = [
+    "Africa ",
+    "Asia",
+    "North America",
+
+]; 
+*/
